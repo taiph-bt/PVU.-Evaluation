@@ -1,0 +1,37 @@
+{
+  "project": "gen-lang-client-0388739014",
+  "collections": [
+    {
+      "name": "workspaces",
+      "description": "Stores evaluation batches/workspaces",
+      "fields": [
+        { "name": "name", "type": "string" },
+        { "name": "courseCode", "type": "string" },
+        { "name": "semester", "type": "string" },
+        { "name": "lastModified", "type": "timestamp" },
+        { "name": "professors", "type": "array" },
+        { "name": "rubrics", "type": "object" },
+        { "name": "weights", "type": "object" },
+        { "name": "settings", "type": "object" },
+        { "name": "passcode", "type": "string" }
+      ],
+      "rules": "allow read, write: if true;"
+    },
+    {
+      "name": "students",
+      "description": "Stores students for a workspace",
+      "parent": "workspaces",
+      "fields": [
+        { "name": "studentId", "type": "string" },
+        { "name": "studentName", "type": "string" },
+        { "name": "topicName", "type": "string" },
+        { "name": "instructorId", "type": "string" },
+        { "name": "reviewerId", "type": "string" },
+        { "name": "committeeIds", "type": "array" },
+        { "name": "grades", "type": "object" },
+        { "name": "rubricDetails", "type": "object" }
+      ],
+      "rules": "allow read, write: if true;"
+    }
+  ]
+}
